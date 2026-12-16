@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>COLOR LAB（カラーラボ）公式ポータル ｜ 画像から色取り・配色・見やすさチェック・カラー保存</title>
+<meta name="description" content="画像からスポイト＆代表色抽出、相性の良い配色作成、WCAG基準の見やすさチェック、お気に入りカラーのタグ付き保存までこれ1つ！外部通信ゼロ・広告ゼロ・完全無料のWebカラーツール。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="COLOR LAB（カラーラボ）公式紹介サイト">
+<meta property="og:description" content="画像から色取り・配色作成・見やすさチェック・カラー保存がブラウザ内だけで完結！外部送信ゼロで安心の無料カラーツール。">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" type="image/png" href="color-lab-icon-1024x1024.png">
+<link rel="apple-touch-icon" href="color-lab-icon-1024x1024.png">
+<style>
+  :root {
+    --bg-violet: #f5f3ff;
+    --bg-sky: #f0f9ff;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --ink-sub: #475569;
+    --violet: #7c3aed;
+    --violet-dark: #5b21b6;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --rose: #e11d48;
+    --sky: #0284c7;
+    --font-sans: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Meiryo", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.20), transparent 42%),
+      radial-gradient(circle at 90% 14%, rgba(244, 114, 182, 0.18), transparent 42%),
+      radial-gradient(circle at 50% 95%, rgba(167, 139, 250, 0.18), transparent 48%),
+      linear-gradient(175deg, var(--bg-violet) 0%, var(--bg-sky) 55%, #f8fafc 100%);
+    background-attachment: fixed;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 🌟 ナビバー */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 3px solid #ddd6fe;
+  }
+
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+
+  .btn-back-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f5f3ff;
+    border: 2px solid #c4b5fd;
+    color: #5b21b6;
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 900;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .btn-back-portal:hover { background: #ede9fe; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 1.05rem;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.22);
+    object-fit: cover;
+    background: #fff;
+  }
+
+  .brand-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #5b21b6;
+  }
+
+  .brand-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--ink-sub);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+  .nav-links a:hover { color: #7c3aed; }
+
+  .btn-nav-play {
+    background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+    color: #fff !important;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 900 !important;
+    border: 2px solid #5b21b6;
+    box-shadow: 0 3px 0 #5b21b6;
+    text-decoration: none;
+  }
+
+  .mobile-quick-nav {
+    display: none;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 20px 10px;
+    border-top: 1px solid #ede9fe;
+    scrollbar-width: none;
+  }
+  .mobile-quick-nav::-webkit-scrollbar { display: none; }
+  .mobile-quick-nav a {
+    flex-shrink: 0;
+    background: #f5f3ff;
+    border: 2px solid #ddd6fe;
+    color: #5b21b6;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+
+  /* 🎨 ヒーロー */
+  .hero { padding: 52px 0 60px; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 2.5px solid #a78bfa;
+    color: #5b21b6;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 0 #ddd6fe;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4.4vw, 3.15rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  .hero h1 .hl {
+    background: linear-gradient(135deg, #0284c7 0%, #7c3aed 52%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--ink-sub);
+    font-weight: 700;
+    margin-bottom: 26px;
+    max-width: 560px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: 16px;
+    border: 2.5px solid #5b21b6;
+    box-shadow: 0 5px 0 #5b21b6;
+    transition: transform 0.12s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 2.5px solid #c4b5fd;
+    box-shadow: 0 5px 0 #ddd6fe;
+    color: #5b21b6;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 0.96rem;
+    padding: 14px 22px;
+    border-radius: 16px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    background: #ffffff;
+    border: 3px solid #ddd6fe;
+    box-shadow: 0 6px 0 #ddd6fe;
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+  .stat-item strong { display: block; font-size: 1.2rem; font-weight: 900; color: #7c3aed; }
+  .stat-item span { font-size: 0.72rem; color: var(--ink-sub); font-weight: 800; }
+
+  .hero-visual-card {
+    background: #ffffff;
+    border: 3.5px solid #a78bfa;
+    box-shadow: 0 10px 0 #ddd6fe, 0 22px 45px rgba(91, 33, 182, 0.12);
+    border-radius: 28px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .hero-icon-big {
+    width: 150px;
+    height: 150px;
+    border-radius: 34px;
+    box-shadow: 0 14px 32px rgba(124, 58, 237, 0.22);
+    margin: 0 auto 16px;
+    display: block;
+    background: #fff;
+  }
+
+  .color-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin: 10px 0 12px;
+  }
+  .color-dots span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  }
+
+  .hero-mini-pills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .mini-pill {
+    background: #f5f3ff;
+    border: 1.5px solid #c4b5fd;
+    color: #5b21b6;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 900;
+  }
+
+  /* 共通セクション */
+  .section-wrap { padding: 52px 0; }
+  .section-head { text-align: center; margin-bottom: 32px; }
+  .section-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(1.5rem, 3.2vw, 2.15rem); font-weight: 900; margin-bottom: 10px; color: #0f172a; }
+  .section-desc { color: var(--ink-sub); font-size: 0.94rem; font-weight: 700; max-width: 680px; margin: 0 auto; }
+
+  /* 🎨 4大機能 */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+  }
+  .tool-card {
+    background: #ffffff;
+    border: 3px solid #ddd6fe;
+    box-shadow: 0 7px 0 #ddd6fe;
+    border-radius: 22px;
+    padding: 24px;
+  }
+  .tool-card.img-t { border-color: #0d9488; box-shadow: 0 7px 0 #99f6e4; }
+  .tool-card.pal-t { border-color: #7c3aed; box-shadow: 0 7px 0 #ddd6fe; }
+  .tool-card.con-t { border-color: #d97706; box-shadow: 0 7px 0 #fde68a; }
+  .tool-card.sav-t { border-color: #e11d48; box-shadow: 0 7px 0 #fecdd3; }
+
+  .tool-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .img-t .tool-badge { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+  .pal-t .tool-badge { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+  .con-t .tool-badge { background: linear-gradient(135deg, #b45309, #f59e0b); }
+  .sav-t .tool-badge { background: linear-gradient(135deg, #be123c, #f43f5e); }
+
+  .tool-card h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 8px; color: #0f172a; }
+  .tool-card p { font-size: 0.86rem; font-weight: 700; color: var(--ink-sub); }
+  .tool-points { list-style: none; margin-top: 12px; display: grid; gap: 5px; font-size: 0.8rem; font-weight: 800; color: #334155; }
+
+  /* 🧪 お試しスタジオ */
+  .demo-shell {
+    background: #ffffff;
+    border: 3.5px solid #a78bfa;
+    box-shadow: 0 10px 0 #ddd6fe, 0 22px 45px rgba(91, 33, 182, 0.10);
+    border-radius: 26px;
+    padding: 26px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .demo-block-title {
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #5b21b6;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .demo-color-picker {
+    width: 48px;
+    height: 44px;
+    border: 2.5px solid #c4b5fd;
+    border-radius: 12px;
+    padding: 2px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .demo-hex-badge {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-weight: 900;
+    font-size: 0.92rem;
+    background: #f5f3ff;
+    border: 2px solid #ddd6fe;
+    color: #5b21b6;
+    padding: 7px 12px;
+    border-radius: 10px;
+  }
+  .demo-btn-sm {
+    border: 2px solid #c4b5fd;
+    background: #fff;
+    color: #5b21b6;
+    font-weight: 900;
+    font-size: 0.82rem;
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #ddd6fe;
+    transition: transform 0.1s;
+  }
+  .demo-btn-sm:active { transform: translateY(2px); }
+  .demo-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .demo-preset-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .demo-preset-dot:hover { transform: scale(1.12); }
+
+  .demo-sample-canvas {
+    width: 100%;
+    height: 126px;
+    border-radius: 16px;
+    border: 2.5px solid #cbd5e1;
+    cursor: crosshair;
+    display: block;
+    touch-action: none;
+  }
+  .demo-hint {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748b;
+    margin-top: 6px;
+  }
+
+  .demo-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .demo-swatch {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.12s;
+  }
+  .demo-swatch:hover { transform: translateY(-2px); }
+  .demo-swatch-top { height: 54px; width: 100%; }
+  .demo-swatch-meta { padding: 7px 8px; }
+  .demo-swatch-role { display: block; font-size: 0.68rem; font-weight: 900; color: #64748b; }
+  .demo-swatch-hex { display: block; font-family: ui-monospace, Consolas, monospace; font-size: 0.78rem; font-weight: 900; color: #0f172a; }
+
+  .demo-ui-preview {
+    border-radius: 18px;
+    padding: 18px;
+    border: 2.5px solid rgba(15, 23, 42, 0.08);
+    margin-bottom: 12px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .demo-ui-preview h4 { font-size: 1.04rem; font-weight: 900; margin-bottom: 4px; }
+  .demo-ui-preview p { font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; opacity: 0.92; }
+  .demo-ui-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    border: none;
+  }
+  .demo-wcag-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+  .demo-wcag-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 900;
+    color: #fff;
+  }
+  .demo-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 900;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 999;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  }
+  .demo-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    .demo-shell { grid-template-columns: 1fr; padding: 18px; }
+    .demo-swatches { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* 🛡️ 安心設計 */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .feat-card {
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    box-shadow: 0 6px 0 #cbd5e1;
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .feat-card h4 { font-size: 1.02rem; font-weight: 900; margin-bottom: 6px; color: #5b21b6; }
+  .feat-card p { font-size: 0.85rem; font-weight: 700; color: var(--ink-sub); }
+
+  /* ❓ FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: #ffffff;
+    border: 3px solid #ddd6fe;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 16px 20px;
+    font-weight: 900;
+    font-size: 0.96rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-a {
+    display: none;
+    padding: 0 20px 16px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-sub);
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* 🏁 下部CTA */
+  .cta-box {
+    background: linear-gradient(135deg, #0284c7 0%, #7c3aed 55%, #db2777 100%);
+    border: 4px solid #5b21b6;
+    box-shadow: 0 10px 0 #5b21b6;
+    border-radius: 26px;
+    padding: 40px 24px;
+    text-align: center;
+    color: #fff;
+  }
+  .cta-box h2 { font-size: 1.7rem; font-weight: 900; margin-bottom: 10px; }
+  .cta-box p { color: #f5f3ff; font-size: 0.94rem; font-weight: 700; margin-bottom: 22px; }
+  .cta-btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #5b21b6;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: 16px;
+    border: 2.5px solid #ddd6fe;
+    box-shadow: 0 5px 0 #ddd6fe;
+  }
+
+  .footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 36px 20px;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 4px solid #8b5cf6;
+    font-size: 0.82rem;
+  }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin: 12px 0; }
+  .footer-links a { color: #c4b5fd; text-decoration: none; font-weight: 800; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#" onclick="openLogicaPortal(); return false;" class="btn-back-portal">🏠 ポータルへ</a>
+      <a href="#" class="brand">
+        <img id="navColorIcon" class="brand-icon" src="color-lab-icon-1024x1024.png" onerror="this.onerror=null;this.src=createColorLabIconDataUrl();" alt="COLOR LAB">
+        <span class="brand-text">COLOR LAB <span class="brand-badge">Ver 1.0</span></span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#tools">4つの機能</a></li>
+      <li><a href="#demo">お試し</a></li>
+      <li><a href="#safety">安心設計</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+      <li><a href="index.html" class="btn-nav-play">🎨 今すぐ使う</a></li>
+    </ul>
+  </div>
+  <nav class="mobile-quick-nav" aria-label="クイックナビ">
+    <a href="#tools">🎨 4つの機能</a>
+    <a href="#demo">🧪 お試し</a>
+    <a href="#safety">🔒 外部送信ゼロ</a>
+    <a href="#faq">❓ FAQ</a>
+    <a href="index.html">🚀 起動する</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 🎨 ヒーロー -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-eyebrow">🎨 スポイト抽出 × 配色作成 × 見やすさ判定 × カラー保存</div>
+        <h1>「この色なに？」から<br><span class="hl">理想の配色づくりまで1つで！</span></h1>
+        <p class="hero-desc">
+          画像からのスポイト＆代表色5色抽出、相性の良い配色パターン生成、WCAG基準の見やすさチェック、タグ付きカラー保存までこれ1つに！
+          <strong>外部通信ゼロ（すべて端末内処理）・広告ゼロ・完全無料</strong>で使えます。
+        </p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn-primary">🎨 COLOR LAB を開く ➔</a>
+          <a href="#demo" class="btn-secondary">🧪 ここでお試しする</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><strong>4機能</strong><span>色作業を凝縮</span></div>
+          <div class="stat-item"><strong>5色</strong><span>画像から自動抽出</span></div>
+          <div class="stat-item"><strong>WCAG</strong><span>見やすさ判定</span></div>
+          <div class="stat-item"><strong>送信0</strong><span>完全ブラウザ完結</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual-card">
+        <img id="heroColorIcon" class="hero-icon-big" src="color-lab-icon-1024x1024.png" onerror="this.onerror=null;this.src=createColorLabIconDataUrl();" alt="COLOR LAB アイコン">
+        <h2 style="font-size:1.3rem; font-weight:900; color:#5b21b6;">COLOR LAB</h2>
+        <div class="color-dots" aria-hidden="true">
+          <span style="background:#ef4444;"></span>
+          <span style="background:#f59e0b;"></span>
+          <span style="background:#10b981;"></span>
+          <span style="background:#0ea5e9;"></span>
+          <span style="background:#7c3aed;"></span>
+          <span style="background:#ec4899;"></span>
+        </div>
+        <p style="font-size:0.86rem; color:var(--ink-sub); font-weight:700;">
+          デザイン・スライド作成・Web制作の<br>色選びが迷わずサクサク進みます！
+        </p>
+        <div class="hero-mini-pills">
+          <span class="mini-pill">🆓 完全無料</span>
+          <span class="mini-pill">🔒 外部通信ゼロ</span>
+          <span class="mini-pill">🔍 拡大鏡ルーペ</span>
+          <span class="mini-pill">📱 PWA対応</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎨 4大機能 -->
+  <section id="tools" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">4 COLOR TOOLS</span>
+      <h2 class="section-title">色に関する「やりたい」が揃う 4つの機能</h2>
+      <p class="section-desc">タイトル画面から使いたい機能を選ぶだけ。取った色をそのまま配色やチェックへ送ることもできます。</p>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card img-t">
+        <span class="tool-badge">🖼️ PICK FROM IMAGE</span>
+        <h3>🖼️ 画像から色を取る</h3>
+        <p>画像をタップ／クリックした場所の色を正確に取得！スマホでは指でなぞると拡大鏡ルーペが出て狙ったピクセルを取れます。</p>
+        <ul class="tool-points">
+          <li>✔ 1px / 3×3 / 5×5 平均を切り替え</li>
+          <li>✔ よく使われている代表5色を自動抽出</li>
+          <li>✔ D&amp;D・Ctrl+V貼り付けにも対応</li>
+        </ul>
+      </div>
+
+      <div class="tool-card pal-t">
+        <span class="tool-badge">🎨 PALETTE MAKER</span>
+        <h3>🎨 配色を作る</h3>
+        <p>基準色を1つ選ぶだけで、似た色・反対色など相性のよい配色を自動計算！気に入った色をロックしてランダム生成もできます。</p>
+        <ul class="tool-points">
+          <li>✔ HEX一覧・CSS変数をワンクリックコピー</li>
+          <li>✔ 実際に使った時のUIイメージ表示</li>
+          <li>✔ グラデーション作成＆CSS出力対応</li>
+        </ul>
+      </div>
+
+      <div class="tool-card con-t">
+        <span class="tool-badge">👀 CONTRAST CHECK</span>
+        <h3>👀 見やすさチェック</h3>
+        <p>背景色と文字色のコントラスト比を国際基準（WCAG）で判定！「読みにくい」組み合わせもワンタップで自動調整できます。</p>
+        <ul class="tool-points">
+          <li>✔ 見出し・本文・小文字・ボタンで試せる</li>
+          <li>✔ 白文字 vs 黒文字の見やすさ比較</li>
+          <li>✔ 読みやすい文字色への自動調整ボタン</li>
+        </ul>
+      </div>
+
+      <div class="tool-card sav-t">
+        <span class="tool-badge">⭐ COLOR SAVE</span>
+        <h3>⭐ カラー保存</h3>
+        <p>気に入った単色や配色セットに名前とタグを付けて最大500件まで保存！検索や絞り込みですぐに呼び出せます。</p>
+        <ul class="tool-points">
+          <li>✔ 名前・タグ・HEXで瞬時に検索</li>
+          <li>✔ JSON書き出し＆読み込みで移行可能</li>
+          <li>✔ ブラウザ内に安全に自動保存</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🧪 お試しスタジオ -->
+  <section id="demo" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">TRY IT NOW</span>
+      <h2 class="section-title">🧪 この場ですぐにお試し！ミニカラー体験</h2>
+      <p class="section-desc">下のカラーバーから色を取るか、好きな基準色を選ぶと、相性の良い4色配色と見やすさ（WCAG基準）をリアルタイムで確認できます。</p>
+    </div>
+
+    <div class="demo-shell">
+      <div>
+        <div class="demo-block-title">① 基準色を選ぶ（または下の画像からスポイト）</div>
+        <div class="demo-controls">
+          <input type="color" id="demoPicker" class="demo-color-picker" value="#7C3AED" aria-label="基準色を選ぶ">
+          <span id="demoBaseHex" class="demo-hex-badge">#7C3AED</span>
+          <button type="button" id="demoRandomBtn" class="demo-btn-sm">🎲 ランダム色</button>
+        </div>
+        <div class="demo-presets" aria-label="おすすめの色">
+          <button type="button" class="demo-preset-dot" style="background:#7c3aed;" data-color="#7C3AED" title="バイオレット"></button>
+          <button type="button" class="demo-preset-dot" style="background:#0284c7;" data-color="#0284C7" title="スカイブルー"></button>
+          <button type="button" class="demo-preset-dot" style="background:#0d9488;" data-color="#0D9488" title="ティール"></button>
+          <button type="button" class="demo-preset-dot" style="background:#e11d48;" data-color="#E11D48" title="ローズ"></button>
+          <button type="button" class="demo-preset-dot" style="background:#d97706;" data-color="#D97706" title="アンバー"></button>
+          <button type="button" class="demo-preset-dot" style="background:#4f46e5;" data-color="#4F46E5" title="インディゴ"></button>
+        </div>
+
+        <div class="demo-block-title">🖼️ ミニスポイト体験（タップ／ドラッグで色を取る）</div>
+        <canvas id="demoSampleCanvas" class="demo-sample-canvas" width="520" height="140"></canvas>
+        <p class="demo-hint">👆 カラフルな図形の上をクリック／なぞると、その場所の色を取り出して右側の配色に反映します。</p>
+      </div>
+
+      <div>
+        <div class="demo-block-title">② 自動生成された4色配色（タップでHEXコピー）</div>
+        <div id="demoSwatches" class="demo-swatches"></div>
+
+        <div class="demo-block-title">③ 使ったときのイメージ＆見やすさ判定</div>
+        <div id="demoUiPreview" class="demo-ui-preview">
+          <h4 id="demoUiTitle">見出しのサンプル</h4>
+          <p id="demoUiText">この配色で背景・メイン・アクセントを組み合わせたときの雰囲気と見やすさを確認できます。</p>
+          <span id="demoUiBtn" class="demo-ui-btn">アクションボタン</span>
+        </div>
+        <div class="demo-wcag-bar">
+          <span>コントラスト比：<strong id="demoRatio">-</strong></span>
+          <span id="demoJudgeBadge" class="demo-wcag-badge">-</span>
+        </div>
+        <div style="margin-top:14px; text-align:right;">
+          <a href="index.html" class="demo-btn-sm" style="display:inline-block; text-decoration:none; background:#7c3aed; color:#fff; border-color:#5b21b6; box-shadow:0 3px 0 #5b21b6;">🎨 本番の COLOR LAB で画像や保存も使う ➔</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔒 安心設計 -->
+  <section id="safety" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">SAFE &amp; PRIVATE</span>
+      <h2 class="section-title">外部通信ゼロの安心・快適設計</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><h4>🔒 外部送信ゼロ（`connect-src 'none'`）</h4><p>読み込んだ画像も保存したカラーデータも、外部サーバーへは一切送信されず端末内だけで処理されます。</p></div>
+      <div class="feat-card"><h4>🚫 広告ゼロ・登録不要</h4><p>作業の邪魔になる広告やログイン要求は一切なし。開いた瞬間からすぐに色作業を始められます。</p></div>
+      <div class="feat-card"><h4>💾 JSONバックアップ対応</h4><p>保存したカラーリストはJSONファイルとして書き出し・読み込みできるので、別端末への引っ越しも簡単です。</p></div>
+      <div class="feat-card"><h4>📱 ホーム画面追加（PWA）</h4><p>スマホのSafariやChromeからホーム画面に追加すれば、専用アイコン付きでアプリ感覚ですぐ起動できます。</p></div>
+    </div>
+  </section>
+
+  <!-- ❓ FAQ -->
+  <section id="faq" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. 読み込んだ画像はどこかにアップロードされますか？</span><span>＋</span></div>
+        <div class="faq-a">A. いいえ、外部通信を遮断した設計（`connect-src 'none'`）のため、画像はすべてお使いの端末・ブラウザ内のみで処理されます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. スマホでも細かく画像の色を取れますか？</span><span>＋</span></div>
+        <div class="faq-a">A. はい！指で画像をなぞると拡大鏡ルーペが表示され、指を離した位置の色を正確に取得できます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Q. 完全無料・回数制限なしでずっと使えますか？</span><span>＋</span></div>
+        <div class="faq-a">A. はい！完全無料・広告ゼロ・回数制限なしで何度でもお使いいただけます。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🏁 CTA -->
+  <section class="container section-wrap">
+    <div class="cta-box">
+      <h2>色選びもチェックも、今すぐサクッと快適に！</h2>
+      <p>完全無料・広告ゼロ・外部送信ゼロ。ブラウザから今すぐ『COLOR LAB』を使えます。</p>
+      <a href="index.html" class="cta-btn-white">🎨 COLOR LAB を起動する ➔</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="font-weight:900; color:#fff;">COLOR LAB ｜ 画像から色取り・配色・見やすさチェック・カラー保存</div>
+    <div class="footer-links">
+      <a href="#" onclick="openLogicaPortal(); return false;">🏠 ポータルへ戻る</a>
+      <a href="#tools">4つの機能</a>
+      <a href="#safety">安心設計</a>
+      <a href="index.html">アプリを起動</a>
+    </div>
+    <div>&copy; 2026 LOGICA Project. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* 🎨 COLOR LAB 公式アイコン生成（12色カラーホイール＋スポイト フォールバック） */
+function createColorLabIconDataUrl() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.scale(0.5, 0.5);
+  const W = 1024, H = 1024, R = 224;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(R, 0); ctx.lineTo(W - R, 0); ctx.quadraticCurveTo(W, 0, W, R);
+  ctx.lineTo(W, H - R); ctx.quadraticCurveTo(W, H, W - R, H);
+  ctx.lineTo(R, H); ctx.quadraticCurveTo(0, H, 0, H - R);
+  ctx.lineTo(0, R); ctx.quadraticCurveTo(0, 0, R, 0);
+  ctx.closePath(); ctx.clip();
+
+  // 背景淡いグラデーション
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#f3f4ff');
+  bg.addColorStop(0.55, '#f8fafc');
+  bg.addColorStop(1, '#fdf2f8');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const cx = 512, cy = 512;
+
+  // 外側の白い縁取り円（影付き）
+  ctx.save();
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.14)';
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetY = 10;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 368, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+
+  // 12色カラーホイール
+  const colors = [
+    '#ef4444', '#f97316', '#f59e0b', '#eab308',
+    '#84cc16', '#10b981', '#06b6d4', '#0ea5e9',
+    '#3b82f6', '#6366f1', '#8b5cf6', '#ec4899'
+  ];
+  const step = (Math.PI * 2) / 12;
+  const startOffset = -Math.PI / 2;
+  colors.forEach((col, i) => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, 344, startOffset + i * step, startOffset + (i + 1) * step + 0.004);
+    ctx.closePath();
+    ctx.fillStyle = col;
+    ctx.fill();
+  });
+
+  // 中央の白い円
+  ctx.beginPath();
+  ctx.arc(cx, cy, 174, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+
+  // スポイト（右上→左下 45度）
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(Math.PI / 4);
+  ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 6;
+
+  // ガラス管
+  ctx.beginPath();
+  ctx.moveTo(-26, -34);
+  ctx.lineTo(26, -34);
+  ctx.lineTo(26, 98);
+  ctx.lineTo(0, 168);
+  ctx.lineTo(-26, 98);
+  ctx.closePath();
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // 中の青い液体
+  ctx.save();
+  ctx.shadowColor = 'transparent';
+  ctx.beginPath();
+  ctx.moveTo(-18, 44);
+  ctx.lineTo(18, 44);
+  ctx.lineTo(18, 96);
+  ctx.lineTo(0, 146);
+  ctx.lineTo(-18, 96);
+  ctx.closePath();
+  ctx.fillStyle = '#0ea5e9';
+  ctx.fill();
+
+  // 首のリング
+  ctx.beginPath();
+  ctx.roundRect(-52, -62, 104, 34, 17);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fill();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = '#1e293b';
+  ctx.stroke();
+
+  // 紫のゴム球
+  ctx.beginPath();
+  ctx.roundRect(-42, -162, 84, 104, 42);
+  ctx.fillStyle = '#7c3aed';
+  ctx.fill();
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = '#1e293b';
+  ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+
+  // 先端のピンクの滴
+  ctx.beginPath();
+  ctx.arc(366, 658, 28, 0, Math.PI * 2);
+  ctx.fillStyle = '#ec4899';
+  ctx.fill();
+
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
+
+function openLogicaPortal() {
+  const isLocal = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  window.location.href = isLocal ? '../ロジカ・ポータル/index.html' : 'https://bio-labo.github.io/';
+}
+
+/* 🧪 お試しスタジオ（ミニスポイト＋配色生成＋WCAG見やすさ判定） */
+(function initDemoPlayground() {
+  const picker = document.getElementById('demoPicker');
+  const baseHexEl = document.getElementById('demoBaseHex');
+  const randomBtn = document.getElementById('demoRandomBtn');
+  const swatchesEl = document.getElementById('demoSwatches');
+  const previewEl = document.getElementById('demoUiPreview');
+  const uiTitleEl = document.getElementById('demoUiTitle');
+  const uiTextEl = document.getElementById('demoUiText');
+  const uiBtnEl = document.getElementById('demoUiBtn');
+  const ratioEl = document.getElementById('demoRatio');
+  const badgeEl = document.getElementById('demoJudgeBadge');
+  const canvas = document.getElementById('demoSampleCanvas');
+  if (!picker || !canvas) return;
+
+  const toastEl = document.createElement('div');
+  toastEl.className = 'demo-toast';
+  document.body.appendChild(toastEl);
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  function hexToRgb(h) {
+    const n = parseInt(h.slice(1), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function rgbToHex(r, g, b) {
+    const clamp = v => Math.min(255, Math.max(0, Math.round(v)));
+    return '#' + [r, g, b].map(v => clamp(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0; const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h, s: s * 100, l: l * 100 };
+  }
+  function hslToHex(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    s = Math.min(100, Math.max(0, s)) / 100;
+    l = Math.min(100, Math.max(0, l)) / 100;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = l - c / 2;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) [r, g, b] = [c, x, 0];
+    else if (h < 120) [r, g, b] = [x, c, 0];
+    else if (h < 180) [r, g, b] = [0, c, x];
+    else if (h < 240) [r, g, b] = [0, x, c];
+    else if (h < 300) [r, g, b] = [x, 0, c];
+    else [r, g, b] = [c, 0, x];
+    return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+  }
+  function relLum(hex) {
+    const c = hexToRgb(hex);
+    const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  }
+  function contrast(a, b) {
+    const x = relLum(a), y = relLum(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  function updateDemo(hex) {
+    hex = hex.toUpperCase();
+    picker.value = hex;
+    baseHexEl.textContent = hex;
+
+    const rgb = hexToRgb(hex);
+    const { h, s, l } = rgbToHsl(rgb.r, rgb.g, rgb.b);
+    const main = hex;
+    const sub = hslToHex(h + 28, Math.min(92, Math.max(40, s)), Math.min(62, Math.max(36, l)));
+    const accent = hslToHex(h + 165, Math.min(95, Math.max(60, s)), Math.min(56, Math.max(42, l)));
+    const bg = hslToHex(h, Math.min(45, Math.max(18, s * 0.45)), 95);
+
+    const list = [
+      { role: 'メイン', hex: main },
+      { role: 'サブ', hex: sub },
+      { role: 'アクセント', hex: accent },
+      { role: '背景', hex: bg }
+    ];
+
+    swatchesEl.innerHTML = '';
+    list.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'demo-swatch';
+      btn.innerHTML =
+        `<div class="demo-swatch-top" style="background:${item.hex};"></div>` +
+        `<div class="demo-swatch-meta"><span class="demo-swatch-role">${item.role}</span><span class="demo-swatch-hex">${item.hex}</span></div>`;
+      btn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(item.hex).catch(() => {});
+        }
+        showToast(`📋 ${item.hex} をコピーしました！`);
+      });
+      swatchesEl.appendChild(btn);
+    });
+
+    previewEl.style.backgroundColor = bg;
+    previewEl.style.borderColor = sub;
+    uiTitleEl.style.color = main;
+    uiTextEl.style.color = '#1e293b';
+    uiBtnEl.style.backgroundColor = accent;
+    uiBtnEl.style.color = contrast(accent, '#FFFFFF') >= contrast(accent, '#0F172A') ? '#FFFFFF' : '#0F172A';
+
+    const ratio = contrast(bg, main);
+    ratioEl.textContent = (Math.floor(ratio * 100) / 100).toFixed(2) + ' : 1';
+    if (ratio >= 7) {
+      badgeEl.textContent = '🌟 とても読みやすい (AAA)';
+      badgeEl.style.background = '#059669';
+    } else if (ratio >= 4.5) {
+      badgeEl.textContent = '✅ 読みやすい (AA)';
+      badgeEl.style.background = '#0284c7';
+    } else if (ratio >= 3) {
+      badgeEl.textContent = '⚠️ 大きな文字ならOK';
+      badgeEl.style.background = '#d97706';
+    } else {
+      badgeEl.textContent = '⛔ 読みにくい（調整推奨）';
+      badgeEl.style.background = '#dc2626';
+    }
+  }
+
+  // ミニスポイト用のカラフルアートを描画
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  (function drawSampleArt() {
+    const w = canvas.width, h = canvas.height;
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0.0, '#0ea5e9');
+    g.addColorStop(0.28, '#7c3aed');
+    g.addColorStop(0.56, '#ec4899');
+    g.addColorStop(0.80, '#f59e0b');
+    g.addColorStop(1.0, '#10b981');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // アクセントの円・図形
+    const shapes = [
+      { x: 90, y: 70, r: 44, c: '#38bdf8' },
+      { x: 200, y: 46, r: 30, c: '#facc15' },
+      { x: 305, y: 84, r: 38, c: '#f43f5e' },
+      { x: 430, y: 58, r: 40, c: '#14b8a6' }
+    ];
+    shapes.forEach(s => {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.c;
+      ctx.fill();
+    });
+  })();
+
+  let picking = false;
+  function pickAt(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.min(canvas.width - 1, Math.max(0, Math.floor((clientX - rect.left) * (canvas.width / rect.width))));
+    const y = Math.min(canvas.height - 1, Math.max(0, Math.floor((clientY - rect.top) * (canvas.height / rect.height))));
+    const d = ctx.getImageData(x, y, 1, 1).data;
+    updateDemo(rgbToHex(d[0], d[1], d[2]));
+  }
+  canvas.addEventListener('pointerdown', e => {
+    picking = true;
+    canvas.setPointerCapture(e.pointerId);
+    pickAt(e.clientX, e.clientY);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (picking) pickAt(e.clientX, e.clientY);
+  });
+  canvas.addEventListener('pointerup', () => { picking = false; });
+  canvas.addEventListener('pointercancel', () => { picking = false; });
+
+  picker.addEventListener('input', e => updateDemo(e.target.value));
+  randomBtn.addEventListener('click', () => {
+    const h = Math.floor(Math.random() * 360);
+    const s = 60 + Math.floor(Math.random() * 30);
+    const l = 38 + Math.floor(Math.random() * 20);
+    updateDemo(hslToHex(h, s, l));
+  });
+  document.querySelectorAll('.demo-preset-dot').forEach(btn => {
+    btn.addEventListener('click', () => updateDemo(btn.dataset.color));
+  });
+
+  updateDemo('#7C3AED');
+})();
+</script>
+</body>
+</html>
